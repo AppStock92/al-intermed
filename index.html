@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AL InterMed — Plateforme B2B/B2C de mise en relation pour équipements électriques, industriels et énergétiques en Afrique.">
+<title>AL InterMed — Équipements Électriques & Industriels Afrique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   VARIABLES & RESET
+   ============================================================ */
+:root {
+  --blue:        #0A2463;
+  --blue-mid:    #1A4B9E;
+  --blue-light:  #3A7BD5;
+  --blue-pale:   #E8F0FE;
+  --accent:      #F5A623;
+  --accent-dark: #D4881A;
+  --gray-dark:   #1C2B3A;
+  --gray:        #4A5568;
+  --gray-light:  #718096;
+  --gray-pale:   #F7F8FA;
+  --white:       #FFFFFF;
+  --border:      #E2E8F0;
+  --success:     #16A34A;
+  --green-pale:  #F0FDF4;
+  --red:         #DC2626;
+  --red-pale:    #FEF2F2;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --shadow-sm:   0 2px 8px rgba(10,36,99,.08);
+  --shadow-md:   0 8px 32px rgba(10,36,99,.12);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray-pale);
+  color: var(--gray-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; line-height: 1.2; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+input, select, textarea { font-family: 'DM Sans', sans-serif; }
+
+/* ============================================================
+   UTILITAIRES
+   ============================================================ */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 4rem 0; }
+.section-sm { padding: 2.5rem 0; }
+.text-center { text-align: center; }
+.pill {
+  display: inline-block;
+  background: var(--blue-pale);
+  color: var(--blue-mid);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .75rem;
+}
+.section-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; color: var(--blue); margin-bottom: .5rem; }
+.section-sub { color: var(--gray-light); font-size: .95rem; max-width: 560px; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--accent); color: var(--blue); font-weight: 600; }
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.btn-secondary { background: var(--blue); color: var(--white); }
+.btn-secondary:hover { background: var(--blue-mid); transform: translateY(-2px); }
+.btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,.4); color: var(--white); }
+.btn-outline:hover { background: rgba(255,255,255,.1); }
+.btn-whatsapp { background: #25D366; color: var(--white); font-weight: 600; }
+.btn-whatsapp:hover { background: #1fb357; transform: translateY(-2px); }
+.btn-full { width: 100%; justify-content: center; }
+.btn-lg { padding: 16px 36px; font-size: 16px; }
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-new  { background: #EFF6FF; color: #1D4ED8; }
+.badge-done { background: var(--green-pale); color: var(--success); }
+.badge-prog { background: #FFF7ED; color: #C2410C; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.navbar {
+  background: var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 20px rgba(0,0,0,.2);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 66px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: -.5px;
+}
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  color: var(--white);
+  font-size: 19px;
+  letter-spacing: -.3px;
+}
+.logo-text span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-link {
+  background: none;
+  border: 1.5px solid transparent;
+  color: rgba(255,255,255,.75);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: all .2s;
+}
+.nav-link:hover { color: var(--white); background: rgba(255,255,255,.08); }
+.nav-link.active { color: var(--white); border-color: rgba(255,255,255,.25); }
+.nav-cta {
+  background: var(--accent);
+  color: var(--blue) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--accent-dark) !important; }
+
+/* Hamburger mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all .3s;
+}
+.mobile-menu {
+  display: none;
+  background: var(--blue);
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 1rem 1.5rem;
+  flex-direction: column;
+  gap: 8px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu .nav-link { text-align: left; border: none; width: 100%; }
+
+/* ============================================================
+   PAGES / ROUTING
+   ============================================================ */
+.page { display: none; }
+.page.active { display: block; animation: fadeUp .35s ease; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   PAGE ACCUEIL — HERO
+   ============================================================ */
+.hero {
+  background: var(--blue);
+  padding: 5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 50%, rgba(245,166,35,.07) 0%, transparent 55%),
+    radial-gradient(circle at 85% 20%, rgba(58,123,213,.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(245,166,35,.15);
+  border: 1px solid rgba(245,166,35,.3);
+  color: var(--accent);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.hero-pulse {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .4; transform: scale(.8); }
+}
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+}
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero-desc {
+  color: rgba(255,255,255,.72);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  line-height: 1.75;
+}
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.hero-stat {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--accent);
+  display: block;
+}
+.hero-stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,.55);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-top: 4px;
+}
+.trust-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: rgba(255,255,255,.6);
+}
+.trust-icon { font-size: 14px; }
+
+/* ============================================================
+   CATÉGORIES
+   ============================================================ */
+.cats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 2.5rem;
+}
+.cat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.cat-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--blue-light);
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.cat-card:hover {
+  border-color: var(--blue-light);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.cat-card:hover::after { transform: scaleX(1); }
+.cat-icon { font-size: 2.25rem; margin-bottom: .9rem; display: block; }
+.cat-card h4 { font-size: 14px; font-weight: 600; color: var(--gray-dark); margin-bottom: 5px; }
+.cat-card p  { font-size: 12px; color: var(--gray-light); line-height: 1.5; }
+.cat-count {
+  display: inline-block;
+  background: var(--blue-pale);
+  color: var(--blue-mid);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* ============================================================
+   COMMENT ÇA MARCHE
+   ============================================================ */
+.how-bg { background: var(--white); }
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  position: relative;
+}
+.step-card {
+  background: var(--gray-pale);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+.step-num {
+  width: 40px; height: 40px;
+  background: var(--blue);
+  color: var(--white);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 1.1rem;
+}
+.step-card h4 { font-size: 15px; font-weight: 600; margin-bottom: .5rem; }
+.step-card p  { font-size: 13px; color: var(--gray-light); line-height: 1.65; }
+
+/* ============================================================
+   AVANTAGES
+   ============================================================ */
+.avantages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.avantage-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  gap: 1rem;
+}
+.avantage-icon {
+  width: 44px; height: 44px;
+  background: var(--blue-pale);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.avantage-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+.avantage-card p  { font-size: 13px; color: var(--gray-light); line-height: 1.6; }
+
+/* ============================================================
+   TÉMOIGNAGES
+   ============================================================ */
+.temoignages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.temoignage-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+.stars { color: var(--accent); font-size: 15px; margin-bottom: 1rem; letter-spacing: 2px; }
+.temoignage-card p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+.temoignage-author { display: flex; align-items: center; gap: 10px; }
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.author-name  { font-size: 14px; font-weight: 600; }
+.author-role  { font-size: 12px; color: var(--gray-light); }
+
+/* ============================================================
+   CTA BANDE
+   ============================================================ */
+.cta-band {
+  background: var(--blue);
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(245,166,35,.08) 0%, transparent 70%);
+}
+.cta-band h2 { color: var(--white); font-size: clamp(1.5rem, 3vw, 2.2rem); margin-bottom: .75rem; position: relative; }
+.cta-band p  { color: rgba(255,255,255,.7); margin-bottom: 2rem; position: relative; }
+.cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+/* ============================================================
+   ROADMAP
+   ============================================================ */
+.roadmap-bg { background: var(--gray-dark); }
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+.phase-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+.phase-card.current {
+  background: rgba(245,166,35,.08);
+  border-color: rgba(245,166,35,.35);
+}
+.phase-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  margin-bottom: .75rem;
+}
+.phase-card h4 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: .9rem; }
+.phase-list li {
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+  padding: .35rem 0 .35rem 1rem;
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.phase-list li:last-child { border-bottom: none; }
+.phase-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 5px; height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   PAGE DEVIS
+   ============================================================ */
+.devis-header {
+  background: var(--blue);
+  padding: 3rem 0;
+  text-align: center;
+}
+.devis-header h1 { color: var(--white); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .5rem; }
+.devis-header p  { color: rgba(255,255,255,.7); font-size: .95rem; }
+.devis-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  padding: 3rem 0 4rem;
+  align-items: start;
+}
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+.form-card h2 { font-size: 1.3rem; margin-bottom: .4rem; color: var(--blue); }
+.form-card > p { font-size: 13px; color: var(--gray-light); margin-bottom: 2rem; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: 500; color: var(--gray-dark); }
+label .req { color: var(--red); margin-left: 2px; }
+input, select, textarea {
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--gray-dark);
+  background: var(--gray-pale);
+  transition: border .2s, background .2s;
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue-light);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(58,123,213,.1);
+}
+input::placeholder, textarea::placeholder { color: #A0AEC0; }
+select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23718096' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+textarea { resize: vertical; min-height: 110px; }
+.form-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.form-note { font-size: 11px; color: var(--gray-light); margin-top: .75rem; line-height: 1.5; }
+
+/* Succès */
+.success-box {
+  background: var(--green-pale);
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+  display: none;
+}
+.success-box.show { display: block; }
+.success-icon { font-size: 2.5rem; margin-bottom: .75rem; display: block; }
+.success-box h3 { color: var(--success); font-size: 1.2rem; margin-bottom: .5rem; }
+.success-box p  { color: #4ADE80; font-size: 14px; }
+.success-ref {
+  display: inline-block;
+  background: rgba(22,163,74,.15);
+  border: 1px solid rgba(22,163,74,.3);
+  color: var(--success);
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 100px;
+  font-size: 15px;
+  margin: .75rem 0;
+}
+
+/* Sidebar devis */
+.devis-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+.sidebar-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+.sidebar-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 1rem; color: var(--blue); }
+.sidebar-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gray);
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-list li:last-child { border-bottom: none; }
+.sidebar-list li::before { content: '✓'; color: var(--success); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.whatsapp-card {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+}
+.whatsapp-card h4 { color: #15803D; }
+.whatsapp-card p { font-size: 13px; color: #4ADE80; margin-bottom: 1rem; }
+
+/* ============================================================
+   PAGE ADMIN
+   ============================================================ */
+.admin-topbar {
+  background: var(--blue);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.admin-topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-topbar h2 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--white); }
+.admin-topbar p { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 3px; }
+.admin-actions { display: flex; gap: 8px; }
+.btn-admin {
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1.5px solid rgba(255,255,255,.25);
+  background: transparent;
+  color: var(--white);
+  transition: all .2s;
+}
+.btn-admin:hover { background: rgba(255,255,255,.1); }
+.btn-admin.accent { background: var(--accent); border-color: var(--accent); color: var(--blue); font-weight: 600; }
+.btn-admin.accent:hover { background: var(--accent-dark); }
+
+/* KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  padding: 2rem 0;
+}
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--blue-light);
+}
+.kpi-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+.kpi-label { font-size: 11px; color: var(--gray-light); text-transform: uppercase; letter-spacing: .05em; margin-top: 6px; }
+.kpi-delta { font-size: 12px; color: var(--success); font-weight: 500; margin-top: 5px; }
+
+/* Table leads */
+.table-section { padding-bottom: 3rem; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.table-toolbar h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray);
+  transition: all .2s;
+}
+.filter-btn:hover, .filter-btn.on { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; background: var(--white); min-width: 720px; }
+thead th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--gray-light);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--gray-pale);
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td { padding: 14px 16px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--gray-dark); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #F8FBFF; }
+.type-tag {
+  background: var(--blue-pale);
+  color: var(--blue-mid);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--gray-dark);
+  transition: all .2s;
+}
+.action-btn:hover { border-color: var(--blue-light); color: var(--blue); }
+.action-btn.primary { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.action-btn.primary:hover { background: var(--blue-mid); }
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  color: var(--gray-light);
+  font-size: 14px;
+}
+.search-input {
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  width: 220px;
+  background: var(--white);
+  outline: none;
+}
+.search-input:focus { border-color: var(--blue-light); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  background: var(--gray-dark);
+  color: rgba(255,255,255,.6);
+  padding: 3rem 0 1.5rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+.footer-brand p { font-size: 13px; line-height: 1.7; margin-top: .75rem; max-width: 260px; }
+.footer-col h5 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--accent);
+  margin-bottom: .9rem;
+}
+.footer-col ul li { padding: .3rem 0; }
+.footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.6); transition: color .2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom p { font-size: 13px; }
+.footer-bottom strong { color: var(--accent); }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  color: rgba(255,255,255,.6);
+  transition: all .2s;
+}
+.social-btn:hover { background: rgba(255,255,255,.08); color: var(--white); }
+
+/* ============================================================
+   MODAL DETAIL LEAD
+   ============================================================ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: fadeUp .2s ease;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.modal-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--blue); }
+.modal-close { background: none; border: none; font-size: 22px; color: var(--gray-light); line-height: 1; }
+.modal-close:hover { color: var(--gray-dark); }
+.modal-row { display: flex; gap: .5rem; padding: .65rem 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.modal-row:last-child { border-bottom: none; }
+.modal-label { color: var(--gray-light); min-width: 120px; flex-shrink: 0; font-weight: 500; }
+.modal-val { color: var(--gray-dark); }
+.modal-desc { background: var(--gray-pale); border-radius: var(--radius-sm); padding: 1rem; font-size: 13px; color: var(--gray); line-height: 1.65; margin: .75rem 0; }
+.modal-actions { display: flex; gap: 10px; margin-top: 1.5rem; flex-wrap: wrap; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-card { display: none; }
+  .devis-layout { grid-template-columns: 1fr; }
+  .devis-sidebar { order: -1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .section { padding: 2.5rem 0; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .hero { padding: 3rem 0 2.5rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-cta { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-col:nth-child(3), .footer-col:nth-child(4) { display: none; }
+  .admin-topbar-inner { flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .table-toolbar { flex-direction: column; align-items: flex-start; }
+  .search-input { width: 100%; }
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-pale); }
+::-webkit-scrollbar-thumb { background: #CBD5E0; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A0AEC0; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="logo" href="#" onclick="showPage('home')">
+        <div class="logo-mark">AI</div>
+        <span class="logo-text">AL&nbsp;<span>InterMed</span></span>
+      </a>
+      <div class="nav-links">
+        <button class="nav-link active" id="nav-home" onclick="showPage('home')">Accueil</button>
+        <button class="nav-link" id="nav-cats" onclick="showPage('home'); scrollToSection('categories')">Catégories</button>
+        <button class="nav-link" id="nav-how" onclick="showPage('home'); scrollToSection('comment')">Comment ça marche</button>
+        <button class="nav-link" id="nav-admin" onclick="showPage('admin')">Admin</button>
+        <button class="nav-link nav-cta" id="nav-devis" onclick="showPage('devis')">Demander un devis</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="nav-link" onclick="showPage('home'); closeMenu()">Accueil</button>
+    <button class="nav-link" onclick="showPage('home'); scrollToSection('categories'); closeMenu()">Catégories</button>
+    <button class="nav-link" onclick="showPage('home'); scrollToSection('comment'); closeMenu()">Comment ça marche</button>
+    <button class="nav-link" onclick="showPage('admin'); closeMenu()">Admin</button>
+    <button class="nav-link nav-cta" onclick="showPage('devis'); closeMenu()">Demander un devis</button>
+  </div>
+</nav>
+
+
+<!-- ============================================================
+     PAGE ACCUEIL
+     ============================================================ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-pulse"></span>
+            Plateforme B2B/B2C — Afrique
+          </div>
+          <h1>La marketplace des équipements <em>électriques &amp; industriels</em></h1>
+          <p class="hero-desc">Mettez en relation acheteurs et fournisseurs qualifiés partout en Afrique. Devis rapide, sourcing simplifié, zéro intermédiaire inutile.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" onclick="showPage('devis')">
+              📋 Demander un devis gratuit
+            </button>
+            <button class="btn btn-outline" onclick="scrollToSection('comment')">
+              Comment ça marche
+            </button>
+          </div>
+          <div class="trust-bar">
+            <div class="trust-item"><span class="trust-icon">✓</span> Réponse sous 24h</div>
+            <div class="trust-item"><span class="trust-icon">✓</span> 100% gratuit</div>
+            <div class="trust-item"><span class="trust-icon">✓</span> Fournisseurs vérifiés</div>
+            <div class="trust-item"><span class="trust-icon">✓</span> WhatsApp inclus</div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-num">500+</span>
+              <span class="hero-stat-label">Fournisseurs</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">12</span>
+              <span class="hero-stat-label">Pays</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">98%</span>
+              <span class="hero-stat-label">Satisfaction</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">24h</span>
+              <span class="hero-stat-label">Délai réponse</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÉGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <span class="pill">Nos catégories</span>
+      <h2 class="section-title">Tous vos équipements en un seul endroit</h2>
+      <p class="section-sub">Électricité, énergie, industrie — nous couvrons l'ensemble de vos besoins professionnels.</p>
+      <div class="cats-grid">
+        <div class="cat-card" onclick="selectCategorie('Électricité générale')">
+          <span class="cat-icon">⚡</span>
+          <h4>Électricité générale</h4>
+          <p>Câbles, tableaux, disjoncteurs, appareillage</p>
+          <span class="cat-count">150+ produits</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Groupe électrogène')">
+          <span class="cat-icon">🔋</span>
+          <h4>Groupes électrogènes</h4>
+          <p>Diesel, gaz, hybride, de 5 kVA à 2000 kVA</p>
+          <span class="cat-count">80+ modèles</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Énergie solaire')">
+          <span class="cat-icon">☀️</span>
+          <h4>Énergie solaire</h4>
+          <p>Panneaux PV, onduleurs, batteries, kits complets</p>
+          <span class="cat-count">200+ références</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Équipements industriels')">
+          <span class="cat-icon">🏭</span>
+          <h4>Équipements industriels</h4>
+          <p>Moteurs, pompes, compresseurs, variateurs</p>
+          <span class="cat-count">300+ équipements</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Éclairage LED')">
+          <span class="cat-icon">💡</span>
+          <h4>Éclairage LED</h4>
+          <p>Industriel, bâtiment, urbain, haute performance</p>
+          <span class="cat-count">120+ références</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Climatisation & ventilation')">
+          <span class="cat-icon">❄️</span>
+          <h4>Climatisation</h4>
+          <p>Split, central, VRF, ventilation industrielle</p>
+          <span class="cat-count">90+ systèmes</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Câblage & infrastructures')">
+          <span class="cat-icon">🔌</span>
+          <h4>Câblage</h4>
+          <p>Câbles BT/MT, chemins de câbles, goulottes</p>
+          <span class="cat-count">400+ références</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Télécommunications')">
+          <span class="cat-icon">📡</span>
+          <h4>Télécommunications</h4>
+          <p>Fibre optique, réseaux, courants faibles</p>
+          <span class="cat-count">100+ produits</span>
+        </div>
+        <div class="cat-card" onclick="selectCategorie('Sécurité électrique')">
+          <span class="cat-icon">🛡️</span>
+          <h4>Sécurité électrique</h4>
+          <p>Protection, parafoudres, mise à la terre</p>
+          <span class="cat-count">60+ produits</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="section how-bg" id="comment">
+    <div class="container">
+      <div class="text-center">
+        <span class="pill">Processus</span>
+        <h2 class="section-title">Simple, rapide, efficace</h2>
+        <p class="section-sub" style="margin: 0 auto;">De votre besoin à votre fournisseur en 4 étapes, sans intermédiaire inutile.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Décrivez votre besoin</h4>
+          <p>Remplissez le formulaire en 2 minutes avec vos spécifications, quantités et délais souhaités.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Qualification de la demande</h4>
+          <p>Notre équipe analyse votre demande et la transmet aux fournisseurs les mieux adaptés à votre besoin.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Recevez plusieurs offres</h4>
+          <p>Obtenez des devis comparatifs de fournisseurs qualifiés sous 24 à 48h maximum.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Choisissez et commandez</h4>
+          <p>Comparez les offres, sélectionnez le meilleur fournisseur et finalisez votre commande en toute sécurité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+  <section class="section">
+    <div class="container">
+      <span class="pill">Pourquoi nous</span>
+      <h2 class="section-title">Conçu pour le marché africain</h2>
+      <div class="avantages-grid">
+        <div class="avantage-card">
+          <div class="avantage-icon">📱</div>
+          <div>
+            <h4>Mobile-first &amp; WhatsApp</h4>
+            <p>Interface optimisée pour mobile et faible connexion. Contact direct WhatsApp Business inclus.</p>
+          </div>
+        </div>
+        <div class="avantage-card">
+          <div class="avantage-icon">⚡</div>
+          <div>
+            <h4>Réponse ultra-rapide</h4>
+            <p>Délai de réponse garanti sous 24h. Notification immédiate dès réception de votre demande.</p>
+          </div>
+        </div>
+        <div class="avantage-card">
+          <div class="avantage-icon">🛡️</div>
+          <div>
+            <h4>Fournisseurs vérifiés</h4>
+            <p>Chaque fournisseur est contrôlé et certifié. Zéro risque de fraude ou de produit non conforme.</p>
+          </div>
+        </div>
+        <div class="avantage-card">
+          <div class="avantage-icon">💰</div>
+          <div>
+            <h4>Service 100% gratuit</h4>
+            <p>Aucun frais pour obtenir vos devis. La plateforme est financée par les fournisseurs partenaires.</p>
+          </div>
+        </div>
+        <div class="avantage-card">
+          <div class="avantage-icon">🌍</div>
+          <div>
+            <h4>Couverture panafricaine</h4>
+            <p>Présent dans 12 pays : Côte d'Ivoire, Sénégal, Mali, Burkina, Cameroun, et bien d'autres.</p>
+          </div>
+        </div>
+        <div class="avantage-card">
+          <div class="avantage-icon">📊</div>
+          <div>
+            <h4>Multi-devis comparatif</h4>
+            <p>Recevez jusqu'à 5 offres différentes pour comparer prix, délais et conditions de livraison.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section how-bg">
+    <div class="container">
+      <div class="text-center">
+        <span class="pill">Témoignages</span>
+        <h2 class="section-title">Ils nous font confiance</h2>
+      </div>
+      <div class="temoignages-grid">
+        <div class="temoignage-card">
+          <div class="stars">★★★★★</div>
+          <p>"En moins de 48h, j'ai reçu 3 devis pour mes groupes électrogènes. Qualité et réactivité remarquables. Je recommande AL InterMed à tous mes confrères du BTP."</p>
+          <div class="temoignage-author">
+            <div class="author-avatar">MD</div>
+            <div>
+              <div class="author-name">Moussa Diallo</div>
+              <div class="author-role">Directeur, BTP Sénégal — Dakar</div>
+            </div>
+          </div>
+        </div>
+        <div class="temoignage-card">
+          <div class="stars">★★★★★</div>
+          <p>"J'avais besoin de panneaux solaires pour mon hôtel. AL InterMed m'a mis en contact avec le meilleur installateur de la région. Installation parfaite, délai respecté."</p>
+          <div class="temoignage-author">
+            <div class="author-avatar">AC</div>
+            <div>
+              <div class="author-name">Awa Coulibaly</div>
+              <div class="author-role">Gérante Hôtel — Abidjan, CI</div>
+            </div>
+          </div>
+        </div>
+        <div class="temoignage-card">
+          <div class="stars">★★★★☆</div>
+          <p>"Plateforme très professionnelle. Les fournisseurs proposés sont sérieux et les prix compétitifs. Le bouton WhatsApp est très pratique pour le suivi."</p>
+          <div class="temoignage-author">
+            <div class="author-avatar">IT</div>
+            <div>
+              <div class="author-name">Ibrahim Touré</div>
+              <div class="author-role">Responsable technique — Bamako, Mali</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANDE -->
+  <div class="cta-band">
+    <div class="container">
+      <h2>Prêt à recevoir vos devis ?</h2>
+      <p>Rejoignez plus de 2 000 professionnels qui font confiance à AL InterMed</p>
+      <div class="cta-buttons">
+        <button class="btn btn-primary btn-lg" onclick="showPage('devis')">
+          📋 Demander un devis gratuit
+        </button>
+        <!-- ✏️ REMPLACEZ +22898425000 par votre vrai numéro WhatsApp -->
+        <a class="btn btn-whatsapp btn-lg" href="https://wa.me/+22898425000?text=Bonjour%20AL%20InterMed%2C%20je%20souhaite%20un%20devis%20pour%20mes%20équipements." target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Contact WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <section class="section roadmap-bg">
+    <div class="container">
+      <div class="text-center">
+        <span class="pill" style="background:rgba(245,166,35,.15);color:var(--accent)">Évolution</span>
+        <h2 class="section-title" style="color:var(--white)">Roadmap AL InterMed</h2>
+        <p class="section-sub" style="color:rgba(255,255,255,.6);margin:0 auto">Une plateforme conçue pour grandir avec vos besoins</p>
+      </div>
+      <div class="phases-grid">
+        <div class="phase-card current">
+          <div class="phase-label">Phase 1 — En cours</div>
+          <h4>MVP — Mise en relation</h4>
+          <ul class="phase-list">
+            <li>Formulaire de devis en ligne</li>
+            <li>Contact WhatsApp direct</li>
+            <li>Dashboard admin</li>
+            <li>Gestion des leads</li>
+            <li>Notifications email</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-label">Phase 2 — Q3 2025</div>
+          <h4>Espace fournisseur</h4>
+          <ul class="phase-list">
+            <li>Comptes fournisseurs</li>
+            <li>Catalogue produits</li>
+            <li>Système d'abonnement</li>
+            <li>Leads qualifiés</li>
+            <li>Messagerie intégrée</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-label">Phase 3 — 2026</div>
+          <h4>Marketplace complet</h4>
+          <ul class="phase-list">
+            <li>Paiement Mobile Money</li>
+            <li>Notation fournisseurs</li>
+            <li>Analytics avancés</li>
+            <li>Application mobile</li>
+            <li>API ouverte</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-mark">AI</div>
+            <span class="logo-text">AL&nbsp;<span>InterMed</span></span>
+          </div>
+          <p>Plateforme B2B/B2C spécialisée dans les équipements électriques, industriels et énergétiques, adaptée au marché africain.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#" onclick="showPage('devis')">Demande de devis</a></li>
+            <li><a href="#" onclick="scrollToSection('categories')">Catégories</a></li>
+            <li><a href="#" onclick="scrollToSection('comment')">Comment ça marche</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Pays</h5>
+          <ul>
+            <li><a href="#">Côte d'Ivoire</a></li>
+            <li><a href="#">Sénégal</a></li>
+            <li><a href="#">Mali</a></li>
+            <li><a href="#">Cameroun</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <!-- ✏️ REMPLACEZ ces infos par les vôtres -->
+            <li><a href="mailto:contact@alintermed.com">contact@alintermed.com</a></li>
+            <li><a href="https://wa.me/+22898425000">WhatsApp</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <strong>AL InterMed</strong>. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="https://wa.me/+22898425000" title="WhatsApp" target="_blank">💬</a>
+          <a class="social-btn" href="#" title="LinkedIn">💼</a>
+          <a class="social-btn" href="#" title="Email">✉️</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ============================================================
+     PAGE DEVIS
+     ============================================================ -->
+<div id="page-devis" class="page">
+
+  <div class="devis-header">
+    <div class="container">
+      <h1>Demande de devis gratuit</h1>
+      <p>Réponse garantie sous 24h — Plusieurs offres comparatives — 100% gratuit</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="devis-layout">
+
+      <!-- FORMULAIRE -->
+      <div>
+        <div class="form-card">
+
+          <!-- Succès -->
+          <div class="success-box" id="success-box">
+            <span class="success-icon">✅</span>
+            <h3>Demande envoyée avec succès !</h3>
+            <div class="success-ref" id="success-ref">ALI-000</div>
+            <p>Conservez votre référence. Un conseiller vous contacte sous 24h.</p>
+            <div style="margin-top:1.5rem;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <button class="btn btn-secondary" onclick="resetForm()">Nouvelle demande</button>
+              <!-- ✏️ REMPLACEZ +22898425000 par votre vrai numéro -->
+              <a class="btn btn-whatsapp" href="https://wa.me/+22898425000?text=Bonjour%2C%20j%27ai%20soumis%20une%20demande%20de%20devis%20sur%20AL%20InterMed." target="_blank">💬 Suivre sur WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Formulaire -->
+          <div id="form-wrap">
+            <h2>Votre besoin en équipements</h2>
+            <p>Remplissez ce formulaire et recevez plusieurs devis compétitifs de nos fournisseurs qualifiés en Afrique.</p>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nom complet <span class="req">*</span></label>
+                <input type="text" id="f-nom" placeholder="Ex : Jean Kouassi" autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label>Téléphone <span class="req">*</span></label>
+                <input type="tel" id="f-tel" placeholder="+225 07 00 00 00 00" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="f-email" placeholder="jean@entreprise.com" autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label>Entreprise / Organisation</label>
+                <input type="text" id="f-entreprise" placeholder="Optionnel" autocomplete="organization">
+              </div>
+              <div class="form-group">
+                <label>Catégorie de produit <span class="req">*</span></label>
+                <select id="f-type">
+                  <option value="">— Sélectionner —</option>
+                  <option>Électricité générale</option>
+                  <option>Groupe électrogène</option>
+                  <option>Énergie solaire</option>
+                  <option>Équipements industriels</option>
+                  <option>Éclairage LED</option>
+                  <option>Climatisation & ventilation</option>
+                  <option>Câblage & infrastructures</option>
+                  <option>Télécommunications</option>
+                  <option>Sécurité électrique</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Budget estimé</label>
+                <select id="f-budget">
+                  <option value="">— Optionnel —</option>
+                  <option>Moins de 500 000 FCFA</option>
+                  <option>500 000 – 2 000 000 FCFA</option>
+                  <option>2 000 000 – 10 000 000 FCFA</option>
+                  <option>Plus de 10 000 000 FCFA</option>
+                  <option>Préférer ne pas préciser</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Délai souhaité</label>
+                <select id="f-delai">
+                  <option value="">— Optionnel —</option>
+                  <option>Urgent (moins d'1 semaine)</option>
+                  <option>1 à 2 semaines</option>
+                  <option>Sous 1 mois</option>
+                  <option>Plus d'1 mois</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Pays / Région <span class="req">*</span></label>
+                <select id="f-pays">
+                  <option value="">— Sélectionner —</option>
+                  <option>Côte d'Ivoire</option>
+                  <option>Sénégal</option>
+                  <option>Mali</option>
+                  <option>Burkina Faso</option>
+                  <option>Cameroun</option>
+                  <option>Guinée</option>
+                  <option>Niger</option>
+                  <option>Togo</option>
+                  <option>Bénin</option>
+                  <option>Congo</option>
+                  <option>RDC</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Description du besoin <span class="req">*</span></label>
+                <textarea id="f-desc" placeholder="Décrivez votre projet en détail : quantités, spécifications techniques, conditions d'utilisation, délais, lieu de livraison..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary btn-full" onclick="soumettreDevis()">
+                📤 Envoyer ma demande de devis
+              </button>
+            </div>
+            <!-- ✏️ REMPLACEZ +22898425000 par votre vrai numéro WhatsApp -->
+            <a class="btn btn-whatsapp btn-full" href="https://wa.me/+22898425000?text=Bonjour%20AL%20InterMed%2C%20je%20voudrais%20un%20devis%20pour%20des%20équipements." target="_blank" rel="noopener" style="margin-top:10px;text-decoration:none;display:inline-flex">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Ou contacter directement via WhatsApp
+            </a>
+            <p class="form-note">🔒 Vos données sont confidentielles et utilisées uniquement pour traiter votre demande. Aucun démarchage commercial.</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="devis-sidebar">
+        <div class="sidebar-card">
+          <h4>Ce que vous obtenez</h4>
+          <ul class="sidebar-list">
+            <li>Jusqu'à 5 devis comparatifs</li>
+            <li>Fournisseurs vérifiés et certifiés</li>
+            <li>Réponse sous 24 à 48h</li>
+            <li>Accompagnement personnalisé</li>
+            <li>Service 100% gratuit</li>
+          </ul>
+        </div>
+        <div class="sidebar-card whatsapp-card">
+          <h4>💬 Contact WhatsApp</h4>
+          <p>Besoin d'aide immédiate ? Écrivez-nous directement sur WhatsApp.</p>
+          <!-- ✏️ REMPLACEZ +22898425000 par votre vrai numéro WhatsApp -->
+          <a class="btn btn-whatsapp btn-full" href="https://wa.me/+22898425000?text=Bonjour%20AL%20InterMed%2C%20j%27ai%20besoin%20d%27aide." target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;justify-content:center">
+            Écrire sur WhatsApp
+          </a>
+        </div>
+        <div class="sidebar-card">
+          <h4>⏱ Délais de réponse</h4>
+          <ul class="sidebar-list">
+            <li>Demandes urgentes : 2–4h</li>
+            <li>Demandes standard : 24h</li>
+            <li>Projets complexes : 48h</li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h4>📞 Pays couverts</h4>
+          <p style="font-size:13px;color:var(--gray-light);line-height:1.7">Côte d'Ivoire, Sénégal, Mali, Burkina Faso, Cameroun, Guinée, Niger, Togo, Bénin, Congo, RDC et plus.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+</div><!-- /page-devis -->
+
+
+<!-- ============================================================
+     PAGE ADMIN
+     ============================================================ -->
+<div id="page-admin" class="page">
+
+  <div class="admin-topbar">
+    <div class="container">
+      <div class="admin-topbar-inner">
+        <div>
+          <h2>🛠 Dashboard Admin — AL InterMed</h2>
+          <p>Gestion des leads et demandes de devis</p>
+        </div>
+        <div class="admin-actions">
+          <button class="btn-admin" onclick="exportCSV()">⬇ Exporter CSV</button>
+          <button class="btn-admin accent" onclick="showPage('devis')">+ Nouvelle demande</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- KPIs -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-total">0</div>
+        <div class="kpi-label">Total leads</div>
+        <div class="kpi-delta">Toutes périodes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-nouveaux">0</div>
+        <div class="kpi-label">Nouveaux</div>
+        <div class="kpi-delta">À traiter</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-cours">0</div>
+        <div class="kpi-label">En cours</div>
+        <div class="kpi-delta">En traitement</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-traites">0</div>
+        <div class="kpi-label">Traités</div>
+        <div class="kpi-delta">Ce mois</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="kpi-taux">0%</div>
+        <div class="kpi-label">Taux traitement</div>
+        <div class="kpi-delta">Objectif 90%</div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-section">
+      <div class="table-toolbar">
+        <h3>Demandes de devis</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input class="search-input" type="text" placeholder="🔍 Rechercher..." id="search-input" oninput="renderTable()">
+          <div class="filters">
+            <button class="filter-btn on" onclick="setFilter('tous',this)">Tous</button>
+            <button class="filter-btn" onclick="setFilter('nouveau',this)">Nouveaux</button>
+            <button class="filter-btn" onclick="setFilter('en cours',this)">En cours</button>
+            <button class="filter-btn" onclick="setFilter('traité',this)">Traités</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Réf.</th>
+              <th>Client</th>
+              <th>Téléphone</th>
+              <th>Pays</th>
+              <th>Type</th>
+              <th>Budget</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leads-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-admin -->
+
+
+<!-- MODAL DÉTAIL LEAD -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title">Détail du lead</h3>
+      <button class="modal-close" onclick="fermerModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ===== DONNÉES ===== */
+const STORAGE_KEY = 'alintermed_leads_v2';
+let leads = [];
+let filtre = 'tous';
+
+const LEADS_DEMO = [
+  { id:'ALI-001', nom:'Moussa Diallo', tel:'+221 77 123 45 67', email:'m.diallo@btp-senegal.com', entreprise:'BTP Sénégal', type:'Groupe électrogène', budget:'2M – 10M FCFA', delai:'Sous 1 mois', pays:'Sénégal', desc:'Besoin de 3 groupes électrogènes 100 kVA pour nos chantiers à Dakar et Saint-Louis. Livraison incluse souhaitée.', statut:'traité', date:'2025-05-12' },
+  { id:'ALI-002', nom:'Awa Coulibaly', tel:'+225 07 456 78 90', email:'', entreprise:'Hôtel Lumière', type:'Énergie solaire', budget:'500k – 2M FCFA', delai:'1 à 2 semaines', pays:"Côte d'Ivoire", desc:'Installation solaire pour mon hôtel 30 chambres. Besoin de 10 kWc avec stockage batterie pour coupures réseau.', statut:'en cours', date:'2025-05-14' },
+  { id:'ALI-003', nom:'Ibrahim Touré', tel:'+223 65 234 56 78', email:'i.toure@mines-ml.com', entreprise:'Mines ML', type:'Équipements industriels', budget:'Plus de 10M FCFA', delai:'Urgent (moins d\'1 semaine)', pays:'Mali', desc:'10 pompes centrifuges industrielles, débit 500 m³/h, pression 8 bars. Utilisation minière, eau chargée.', statut:'nouveau', date:'2025-05-15' },
+  { id:'ALI-004', nom:'Fatou Ndiaye', tel:'+221 76 890 12 34', email:'fatou@ndiayegroup.sn', entreprise:'Ndiaye Group', type:'Éclairage LED', budget:'Moins de 500k FCFA', delai:'Sous 1 mois', pays:'Sénégal', desc:'Remplacement de l\'éclairage de nos bureaux (3 étages, 200 points lumineux). Passage total en LED.', statut:'nouveau', date:'2025-05-16' },
+  { id:'ALI-005', nom:'Kofi Asante', tel:'+233 24 567 89 01', email:'k.asante@powersolutions.gh', entreprise:'Power Solutions GH', type:'Électricité générale', budget:'2M – 10M FCFA', delai:'1 à 2 semaines', pays:'Ghana', desc:'Fourniture tableau électrique TGBT 400A avec protection différentielle pour immeuble R+6.', statut:'traité', date:'2025-05-17' },
+];
+
+/* ===== ROUTAGE ===== */
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const navBtn = document.getElementById('nav-' + page);
+  if (navBtn) navBtn.classList.add('active');
+  if (page === 'admin') { chargerLeads(); renderKPIs(); renderTable(); }
+}
+
+function scrollToSection(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+/* ===== MENU MOBILE ===== */
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+/* ===== CATÉGORIES ===== */
+function selectCategorie(cat) {
+  showPage('devis');
+  setTimeout(() => {
+    const sel = document.getElementById('f-type');
+    if (sel) sel.value = cat;
+  }, 200);
+}
+
+/* ===== FORMULAIRE DEVIS ===== */
+function soumettreDevis() {
+  const nom   = document.getElementById('f-nom').value.trim();
+  const tel   = document.getElementById('f-tel').value.trim();
+  const type  = document.getElementById('f-type').value;
+  const pays  = document.getElementById('f-pays').value;
+  const desc  = document.getElementById('f-desc').value.trim();
+
+  if (!nom || !tel || !type || !pays || !desc) {
+    alert('⚠️ Veuillez remplir tous les champs obligatoires (marqués *).');
+    return;
+  }
+  if (tel.length < 8) {
+    alert('⚠️ Veuillez entrer un numéro de téléphone valide.');
+    return;
+  }
+
+  const id = 'ALI-' + String(leads.length + 1).padStart(3, '0');
+  const lead = {
+    id,
+    nom,
+    tel,
+    email:      document.getElementById('f-email').value.trim(),
+    entreprise: document.getElementById('f-entreprise').value.trim(),
+    type,
+    budget:     document.getElementById('f-budget').value,
+    delai:      document.getElementById('f-delai').value,
+    pays,
+    desc,
+    statut: 'nouveau',
+    date: new Date().toISOString().slice(0, 10)
+  };
+
+  leads.push(lead);
+  sauvegarderLeads();
+
+  document.getElementById('success-ref').textContent = id;
+  document.getElementById('form-wrap').style.display = 'none';
+  document.getElementById('success-box').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm() {
+  ['f-nom','f-tel','f-email','f-entreprise','f-desc'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  ['f-type','f-budget','f-delai','f-pays'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('form-wrap').style.display = 'block';
+  document.getElementById('success-box').classList.remove('show');
+}
+
+/* ===== STOCKAGE ===== */
+function sauvegarderLeads() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(leads)); } catch(e) {}
+}
+
+function chargerLeads() {
+  try {
+    const d = localStorage.getItem(STORAGE_KEY);
+    leads = d ? JSON.parse(d) : [];
+  } catch(e) { leads = []; }
+  if (!leads.length) {
+    leads = [...LEADS_DEMO];
+    sauvegarderLeads();
+  }
+}
+
+/* ===== ADMIN — KPIs ===== */
+function renderKPIs() {
+  const total    = leads.length;
+  const nouveaux = leads.filter(l => l.statut === 'nouveau').length;
+  const cours    = leads.filter(l => l.statut === 'en cours').length;
+  const traites  = leads.filter(l => l.statut === 'traité').length;
+  const taux     = total ? Math.round(traites / total * 100) : 0;
+
+  document.getElementById('kpi-total').textContent    = total;
+  document.getElementById('kpi-nouveaux').textContent = nouveaux;
+  document.getElementById('kpi-cours').textContent    = cours;
+  document.getElementById('kpi-traites').textContent  = traites;
+  document.getElementById('kpi-taux').textContent     = taux + '%';
+}
+
+/* ===== ADMIN — TABLE ===== */
+function setFilter(f, btn) {
+  filtre = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  renderTable();
+}
+
+function renderTable() {
+  const search = (document.getElementById('search-input')?.value || '').toLowerCase();
+  let liste = filtre === 'tous' ? leads : leads.filter(l => l.statut === filtre);
+  if (search) {
+    liste = liste.filter(l =>
+      l.nom.toLowerCase().includes(search) ||
+      l.tel.toLowerCase().includes(search) ||
+      l.type.toLowerCase().includes(search) ||
+      (l.entreprise || '').toLowerCase().includes(search) ||
+      (l.pays || '').toLowerCase().includes(search)
+    );
+  }
+
+  const body = document.getElementById('leads-body');
+  if (!body) return;
+
+  if (!liste.length) {
+    body.innerHTML = '<tr><td colspan="9"><div class="empty-state">Aucune demande trouvée.</div></td></tr>';
+    return;
+  }
+
+  body.innerHTML = liste.map(l => {
+    const idx = leads.indexOf(l);
+    const badgeClass = l.statut === 'nouveau' ? 'badge-new' : l.statut === 'traité' ? 'badge-done' : 'badge-prog';
+    return `
+      <tr>
+        <td style="font-size:12px;color:var(--gray-light);white-space:nowrap">${l.id}</td>
+        <td style="font-weight:500">${l.nom}${l.entreprise ? `<br><span style="font-size:11px;color:var(--gray-light)">${l.entreprise}</span>` : ''}</td>
+        <td><a href="tel:${l.tel}" style="color:var(--blue-light)">${l.tel}</a></td>
+        <td style="font-size:12px">${l.pays || '—'}</td>
+        <td><span class="type-tag">${l.type}</span></td>
+        <td style="font-size:12px;color:var(--gray-light)">${l.budget || '—'}</td>
+        <td><span class="badge ${badgeClass}">${l.statut}</span></td>
+        <td style="font-size:12px;color:var(--gray-light);white-space:nowrap">${l.date}</td>
+        <td style="white-space:nowrap">
+          <button class="action-btn" onclick="voirDetail(${idx})" style="margin-right:4px">👁 Voir</button>
+          ${l.statut !== 'traité'
+            ? `<button class="action-btn primary" onclick="changerStatut(${idx},'traité')">✓ Traité</button>`
+            : `<button class="action-btn" onclick="changerStatut(${idx},'nouveau')">↺ Rouvrir</button>`
+          }
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function changerStatut(idx, statut) {
+  leads[idx].statut = statut;
+  sauvegarderLeads();
+  renderKPIs();
+  renderTable();
+}
+
+/* ===== MODAL DÉTAIL ===== */
+function voirDetail(idx) {
+  const l = leads[idx];
+  document.getElementById('modal-title').textContent = l.id + ' — ' + l.nom;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-row"><span class="modal-label">Nom</span><span class="modal-val">${l.nom}</span></div>
+    <div class="modal-row"><span class="modal-label">Téléphone</span><span class="modal-val"><a href="tel:${l.tel}" style="color:var(--blue-light)">${l.tel}</a></span></div>
+    ${l.email ? `<div class="modal-row"><span class="modal-label">Email</span><span class="modal-val">${l.email}</span></div>` : ''}
+    ${l.entreprise ? `<div class="modal-row"><span class="modal-label">Entreprise</span><span class="modal-val">${l.entreprise}</span></div>` : ''}
+    <div class="modal-row"><span class="modal-label">Pays</span><span class="modal-val">${l.pays || '—'}</span></div>
+    <div class="modal-row"><span class="modal-label">Type</span><span class="modal-val">${l.type}</span></div>
+    <div class="modal-row"><span class="modal-label">Budget</span><span class="modal-val">${l.budget || '—'}</span></div>
+    <div class="modal-row"><span class="modal-label">Délai</span><span class="modal-val">${l.delai || '—'}</span></div>
+    <div class="modal-row"><span class="modal-label">Date</span><span class="modal-val">${l.date}</span></div>
+    <div class="modal-row"><span class="modal-label">Statut</span><span class="modal-val"><span class="badge ${l.statut === 'nouveau' ? 'badge-new' : l.statut === 'traité' ? 'badge-done' : 'badge-prog'}">${l.statut}</span></span></div>
+    <p style="font-size:12px;color:var(--gray-light);margin:.75rem 0 .25rem;font-weight:600">DESCRIPTION DU BESOIN</p>
+    <div class="modal-desc">${l.desc}</div>
+  `;
+  const acts = document.getElementById('modal-actions');
+  const i = leads.indexOf(l);
+  acts.innerHTML = `
+    <a class="btn btn-whatsapp" href="https://wa.me/${l.tel.replace(/\D/g,'')}" target="_blank">💬 WhatsApp</a>
+    ${l.statut !== 'traité'
+      ? `<button class="btn btn-secondary" onclick="changerStatut(${i},'traité');fermerModal()">✓ Marquer traité</button>`
+      : `<button class="btn" style="border:1.5px solid var(--border)" onclick="changerStatut(${i},'nouveau');fermerModal()">↺ Rouvrir</button>`
+    }
+    ${l.email ? `<a class="btn" style="border:1.5px solid var(--border)" href="mailto:${l.email}">✉ Email</a>` : ''}
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function fermerModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) fermerModal();
+}
+
+/* ===== EXPORT CSV ===== */
+function exportCSV() {
+  const header = ['ID','Nom','Téléphone','Email','Entreprise','Type','Budget','Délai','Pays','Statut','Date','Description'];
+  const rows = leads.map(l => [
+    l.id, l.nom, l.tel, l.email || '', l.entreprise || '',
+    l.type, l.budget || '', l.delai || '', l.pays || '',
+    l.statut, l.date,
+    '"' + (l.desc || '').replace(/"/g, '""') + '"'
+  ]);
+  const csv = [header, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = 'alintermed_leads_' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ===== INIT ===== */
+chargerLeads();
+
+/* Fermer menu mobile au clic extérieur */
+document.addEventListener('click', e => {
+  const menu = document.getElementById('mobile-menu');
+  const ham  = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+    closeMenu();
+  }
+});
+
+/* Echap pour fermer modal */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fermerModal();
+});
+</script>
+
+</body>
+</html>
